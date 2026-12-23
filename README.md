@@ -39,17 +39,12 @@ All Gemini API requests run through the Node.js server using the `GEMINI_API_KEY
 1. Install dependencies:
    ```bash
    npm install
-   ```
-2. Copy `.env.example` to `.env` and set your key:
-   ```env
-   GEMINI_API_KEY=your_gemini_api_key_here
-   PORT=3000
-   ```
-3. Start the server:
+ 
+2. Start the server:
    ```bash
    npm run dev
    ```
-4. Open `http://localhost:3000`.
+3. Open `http://localhost:3000`.
 
 ### AI Studio / Hosted Environments
 1. Open **Settings > Secrets** in AI Studio.
