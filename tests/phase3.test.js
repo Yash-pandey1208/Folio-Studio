@@ -121,7 +121,7 @@ test("Direct Form validates email and URLs, syncs all sections, and preserves em
 });
 
 test("Portfolio and ATS Resume previews render all sections including Experience, Education, Certifications, and Portfolio URL", () => {
-  const { sandbox, downloads, getLastBlobContent } = loadAppSandbox();
+  const { sandbox } = loadAppSandbox();
   const sample = sandbox.getSampleProfile();
 
   const portHtml = sandbox.generatePortfolioHtml(sample);
@@ -141,14 +141,6 @@ test("Portfolio and ATS Resume previews render all sections including Experience
   // Export includes verified SRI hashes
   assert.ok(exportHtml.includes('integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"'));
   assert.ok(exportHtml.includes('integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g"'));
-
-  // JSON file export works cleanly
-  vm.runInContext("currentData = getSampleProfile(); downloadJsonFile();", sandbox);
-  assert.equal(downloads.length, 1);
-  assert.equal(downloads[0].filename, "Alex_Rivera_Profile.json");
-  const parsedJson = JSON.parse(getLastBlobContent());
-  assert.equal(parsedJson.name, "Alex Rivera");
-  assert.equal(parsedJson.education[0].institution, "State University of Technology");
 });
 
 test("index.html and css/style.css satisfy Phase 3 SRI, Bootstrap class cleanup, and accessibility checks", () => {

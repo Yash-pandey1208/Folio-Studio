@@ -27,7 +27,6 @@ A lightweight **AI Resume & Developer Portfolio Generator** built with vanilla w
 * **ATS Resume Sheet**: Clean, high-contrast single-column ATS resume preview.
 * **Both (PDF Output)**: Renders portfolio and ATS resume together for print/PDF export.
 * **Save PDF / Print**: Print styles reset scroll containers and dark backgrounds for readable paper/PDF output.
-* **JSON Data View**: Inspect, copy, and download the normalized structured JSON payload (via Step 4).
 
 ---
 

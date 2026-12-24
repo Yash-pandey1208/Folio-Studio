@@ -50,7 +50,7 @@
       </div>
     </div>
 
-    <!-- 4-Step Navigation Pills -->
+    <!-- 3-Step Navigation Pills -->
     <nav class="stepper-nav d-none d-lg-flex" aria-label="Workflow steps">
       <button type="button" id="step-nav-1" class="step-pill-btn step-pill-active" aria-current="step">
         <i class="fas fa-file-arrow-up" aria-hidden="true"></i>
@@ -63,10 +63,6 @@
       <button type="button" id="step-nav-3" class="step-pill-btn">
         <i class="fas fa-file-lines" aria-hidden="true"></i>
         <span>3. ATS Resume</span>
-      </button>
-      <button type="button" id="step-nav-4" class="step-pill-btn">
-        <i class="fas fa-code" aria-hidden="true"></i>
-        <span>4. JSON Data</span>
       </button>
     </nav>
 
@@ -345,22 +341,6 @@
 
       <div id="preview-canvas-wrapper" class="preview-canvas-scroll">
         <div id="output-preview-container" class="w-100 d-flex flex-column align-items-center" aria-live="polite"></div>
-
-        <!-- JSON Code View Container -->
-        <div id="json-code-container" class="w-100" style="display: none;">
-          <div class="p-3 bg-dark text-white border-bottom border-secondary d-flex align-items-center justify-content-between rounded-top-3 flex-wrap gap-2">
-            <h2 class="h6 fw-bold mb-0 text-success font-monospace"><i class="fas fa-code me-2" aria-hidden="true"></i>Structured JSON Payload</h2>
-            <div class="d-flex gap-2">
-              <button type="button" id="btn-download-json" class="btn btn-sm btn-outline-light">
-                <i class="fas fa-download me-1" aria-hidden="true"></i>Download JSON
-              </button>
-              <button type="button" id="btn-copy-json-tab" class="btn btn-sm btn-outline-success">
-                <i class="fas fa-copy me-1" aria-hidden="true"></i>Copy JSON
-              </button>
-            </div>
-          </div>
-          <pre id="json-code-view" class="bg-black p-4 rounded-bottom-3 font-monospace border border-secondary mb-0 json-code-pre" tabindex="0"></pre>
-        </div>
       </div>
 
     </section>

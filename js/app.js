@@ -25,7 +25,6 @@ let formDraft = {
 
 let activeUploadTab = "file"; // "file", "text", or "form"
 let activePreviewMode = "portfolio"; // "portfolio", "resume", or "both"
-let activeView = "preview"; // "preview" or "json"
 let confirmSampleModal = null;
 let lastExtractionSourceText = "";
 let serverMaxUploadBytes = MAX_CLIENT_UPLOAD_BYTES;
@@ -412,25 +411,17 @@ function setupEventListeners() {
   // Stepper Navigation Pills in Navbar
   bindClick("step-nav-1", () => {
     switchUploadTab("file");
-    showJsonView(false);
     highlightPill(1);
   });
   bindClick("step-nav-2", () => {
     switchPreviewMode("portfolio");
-    showJsonView(false);
     highlightPill(2);
     showToast("Viewing Live Web Portfolio");
   });
   bindClick("step-nav-3", () => {
     switchPreviewMode("resume");
-    showJsonView(false);
     highlightPill(3);
     showToast("Viewing ATS Resume Sheet");
-  });
-  bindClick("step-nav-4", () => {
-    showJsonView(true);
-    highlightPill(4);
-    showToast("Viewing Structured JSON Payload");
   });
 
   // Upload Sub-Tabs (File / AI Bio / Direct Form) + Keyboard Arrow Navigation
@@ -588,10 +579,6 @@ function setupEventListeners() {
   // Export & Header Buttons
   bindClick("btn-print-pdf", handleSavePdf);
   bindClick("btn-top-print", handleSavePdf);
-  bindClick("btn-download-json", downloadJsonFile);
-
-  // JSON Button Click Handler
-  bindClick("btn-copy-json-tab", copyJsonToClipboard);
 
   // Load Sample Profile (explicit confirmation if workspace already has data)
   bindClick("btn-load-sample", () => {
@@ -649,7 +636,6 @@ function applySampleProfile() {
   currentData = getSampleProfile();
   initFormFields(currentData);
   hideAiStatusBanner();
-  showJsonView(false);
   renderOutput();
   highlightPill(2);
   showToast("Loaded fictional sample profile (Alex Rivera).");
@@ -730,31 +716,11 @@ function switchPreviewMode(mode) {
     highlightPill(3);
   }
 
-  showJsonView(false);
   renderOutput();
 }
 
-function showJsonView(showJson) {
-  activeView = showJson ? "json" : "preview";
-  const previewContainer = document.getElementById("output-preview-container");
-  const jsonContainer = document.getElementById("json-code-container");
-  const jsonBtn = document.getElementById("btn-copy-json");
-
-  if (jsonBtn) jsonBtn.setAttribute("aria-pressed", showJson ? "true" : "false");
-
-  if (showJson) {
-    if (previewContainer) previewContainer.style.display = "none";
-    if (jsonContainer) jsonContainer.style.display = "block";
-    updateJsonCodeView();
-    highlightPill(4);
-  } else {
-    if (previewContainer) previewContainer.style.display = "flex";
-    if (jsonContainer) jsonContainer.style.display = "none";
-  }
-}
-
 function highlightPill(n) {
-  [1, 2, 3, 4].forEach(step => {
+  [1, 2, 3].forEach(step => {
     const pill = document.getElementById(`step-nav-${step}`);
     if (!pill) return;
     if (step === n) {
@@ -967,7 +933,6 @@ function handleUseLocalFallback() {
   currentData = normalizeProfileData(parsePromptLocally(sourceText));
   initFormFields(currentData);
   hideAiStatusBanner();
-  showJsonView(false);
   renderOutput();
   highlightPill(2);
   showToast("Extracted profile using the local parser.");
@@ -1014,7 +979,6 @@ function handleGenerateFromForm() {
   };
 
   hideAiStatusBanner();
-  showJsonView(false);
   renderOutput();
   highlightPill(2);
   showToast("Updated portfolio and ATS resume from form inputs!");
@@ -1032,7 +996,6 @@ async function runExtractionAndBuild(textPrompt) {
     const generated = await extractWithGeminiProxy(textPrompt);
     currentData = deepClone(normalizeProfileData(generated));
     initFormFields(currentData);
-    showJsonView(false);
     renderOutput();
     highlightPill(2);
     showToast("Extracted profile with Gemini AI.");
@@ -1876,13 +1839,6 @@ function generatePortfolioHtml(rawData, renderOptions = {}) {
   `;
 }
 
-function updateJsonCodeView() {
-  const codeEl = document.getElementById("json-code-view");
-  if (codeEl) {
-    codeEl.textContent = JSON.stringify(normalizeProfileData(currentData), null, 2);
-  }
-}
-
 /**
  * 7. Export Helpers
  */
@@ -2249,32 +2205,6 @@ function buildStandaloneExportHtml(rawData, mode = activePreviewMode) {
   ${scriptTag}
 </body>
 </html>`;
-}
-
-function downloadJsonFile() {
-  const safeProfile = normalizeProfileData(currentData);
-  const jsonStr = JSON.stringify(safeProfile, null, 2);
-  const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `${sanitizeFilename(safeProfile.name)}_Profile.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  showToast("Downloaded profile JSON!");
-}
-
-function copyJsonToClipboard() {
-  const jsonStr = JSON.stringify(normalizeProfileData(currentData), null, 2);
-  if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
-    showToast("Clipboard access unavailable in this browser.");
-    return;
-  }
-  navigator.clipboard.writeText(jsonStr)
-    .then(() => showToast("Copied JSON to clipboard!"))
-    .catch(() => showToast("Could not copy JSON to clipboard."));
 }
 
 let toastTimer = null;
